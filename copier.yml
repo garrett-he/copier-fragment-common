@@ -1,55 +1,8 @@
 ---
-_min_copier_version: "9"
-_subdirectory: template
-_answers_file: .copier/answers_common.yml
-
+!include copier/settings.yml
 ---
-license_type:
-  type: str
-  help: "License type:"
-  default: MIT
-  choices:
-    Apache License 2.0:
-      value: Apache-2.0
-    BSD 3-Clause "New" or "Revised" License:
-      value: BSD-3-Clause
-    GNU General Public License v3.0 or later:
-      value: GPL-3.0-or-later
-    GNU Lesser General Public License v3.0 or later:
-      value: LGPL-3.0-or-later
-    MIT License:
-      value: MIT
-    Mozilla Public License 2.0:
-      value: MPL-2.0
-    Proprietary License:
-      value: Proprietary
-    The Unlicense:
-      value: Unlicense
-
-license_holder:
-  type: str
-  help: "License holder:"
-  when: "{{ license_type != 'Unlicense' }}"
-  validator: >-
-    {% if not license_holder %}
-    License holder cannot be empty.
-    {% endif %}
-
-license_email:
-  type: str
-  help: "License email:"
-  when: "{{ license_type != 'Unlicense' }}"
-  validator: >-
-    {% if not license_email %}
-    License email cannot be empty.
-    {% endif %}
-
-license_year:
-  type: int
-  help: "License year:"
-  default: "{{ '%Y' | strftime }}"
-  when: "{{ license_type != 'Unlicense' }}"
-  validator: >-
-    {% if not license_year %}
-    license year cannot be empty.
-    {% endif %}
+!include copier/questions/project.yml
+---
+!include copier/questions/license.yml
+---
+!include copier/questions/vcs.yml

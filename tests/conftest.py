@@ -31,6 +31,10 @@ def copie_answers() -> dict[str, Any]:
         'license_holder': chance.name(),
         'license_email': chance.email(),
         'license_year': str(randint(2000, 2026)),
+        'project_name': f'{chance.word().lower()}-{chance.word().lower()}',
+        'project_description': chance.sentence(words=5),
+        'vcs_git_init': True,
+        'vcs_github_path': f'{chance.word().lower()}/{chance.word().lower()}',
     }
 
 

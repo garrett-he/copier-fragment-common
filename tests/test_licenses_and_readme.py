@@ -1,4 +1,4 @@
-"""Integration tests for license generation."""
+"""Integration tests for license and readme generation."""
 
 from __future__ import annotations
 
@@ -40,6 +40,17 @@ LICENSE_SIGNATURES: dict[str, str] = {
     'Unlicense': 'This is free and unencumbered software released into the public domain.',
 }
 
+LICENSE_README: dict[str, str] = {
+    'MIT': 'MIT License',
+    'Apache-2.0': 'Apache License',
+    'BSD-3-Clause': 'BSD 3-Clause License',
+    'GPL-3.0-or-later': 'GNU General Public License',
+    'LGPL-3.0-or-later': 'GNU Lesser General Public License',
+    'MPL-2.0': 'Mozilla Public License 2.0',
+    'Proprietary': 'Proprietary Software License',
+    'Unlicense': 'This is free and unencumbered software released into the public domain',
+}
+
 
 def verify_license(result: Result, answers: dict[str, str]) -> None:
     """Verify the license file was generated correctly."""
@@ -65,6 +76,28 @@ def verify_license(result: Result, answers: dict[str, str]) -> None:
         assert content.strip()
 
 
+def verify_readme(result: Result, answers: dict[str, str]) -> None:
+    """Verify the README file was generated correctly."""
+    license_type = answers['license_type']
+    assert result.project_dir
+
+    # Find README.md file
+    readme_path = result.project_dir / 'README.md'
+    assert readme_path.exists()
+    readme = readme_path.read_text()
+
+    assert readme.startswith(f'# {answers["project_name"]}\n')
+    assert answers['project_description'] in readme
+    assert LICENSE_README[license_type] in readme
+
+    if license_type != 'Unlicense':
+        assert f'img.shields.io/badge/license-{license_type}-blue' in readme
+        assert 'Copyright (C)' in readme
+        assert answers['license_holder'] in readme
+        assert answers['license_email'] in readme
+        assert answers['license_year'] in readme
+
+
 @pytest.mark.parametrize('license_type', LICENSE_TYPES)
 def test_license_generation(
     copie: Copie,
@@ -81,3 +114,4 @@ def test_license_generation(
     assert result.project_dir is not None and result.project_dir.is_dir()
 
     verify_license(result, answers)
+    verify_readme(result, answers)

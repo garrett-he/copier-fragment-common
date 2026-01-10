@@ -1,0 +1,10 @@
+---
+vcs_git_init:
+  type: bool
+  help: "Initialize a git repository?"
+  default: true
+
+vcs_github_path:
+  type: str
+  help: "Path of repository on github:"
+  default: "{{ license_holder.lower().replace(' ', '-') }}/{{ project_name }}"
