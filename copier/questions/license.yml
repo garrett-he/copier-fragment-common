@@ -14,6 +14,8 @@ license_type:
       value: LGPL-3.0-or-later
     MIT License:
       value: MIT
+    MIT + No Capture License:
+      value: MITNC
     Mozilla Public License 2.0:
       value: MPL-2.0
     Proprietary License:

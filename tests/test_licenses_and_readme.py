@@ -15,6 +15,7 @@ LICENSE_TYPES = [
     'GPL-3.0-or-later',
     'LGPL-3.0-or-later',
     'MIT',
+    'MITNC',
     'MPL-2.0',
     'Proprietary',
     'Unlicense',
@@ -31,6 +32,7 @@ STATIC_LICENSES = {
 
 LICENSE_SIGNATURES: dict[str, str] = {
     'MIT': 'MIT License',
+    'MITNC': 'MIT + No Capture License',
     'Apache-2.0': 'Apache License',
     'BSD-3-Clause': 'BSD 3-Clause License',
     'GPL-3.0-or-later': 'GNU GENERAL PUBLIC LICENSE',
@@ -42,6 +44,7 @@ LICENSE_SIGNATURES: dict[str, str] = {
 
 LICENSE_README: dict[str, str] = {
     'MIT': 'MIT License',
+    'MITNC': 'MIT + No Capture License',
     'Apache-2.0': 'Apache License',
     'BSD-3-Clause': 'BSD 3-Clause License',
     'GPL-3.0-or-later': 'GNU General Public License',

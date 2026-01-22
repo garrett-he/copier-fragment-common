@@ -23,6 +23,7 @@ def copie_answers() -> dict[str, Any]:
                 'GPL-3.0-or-later',
                 'LGPL-3.0-or-later',
                 'MIT',
+                'MITNC',
                 'MPL-2.0',
                 'Proprietary',
                 'Unlicense',
